@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجلة مدرسة تايلوس الخاصة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --primary-light: #2c8da8;
+            --secondary: #c84b31;
+            --accent: #f9d423;
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --text: #2d3436;
+            --text-light: #636e72;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        
+        /* Animated background shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -100px;
+            right: -100px;
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            bottom: -50px;
+            left: -50px;
+        }
+        
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent);
+            top: 40%;
+            left: 20%;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+        
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(26, 95, 122, 0.3);
+        }
+        
+        .logo-badge i {
+            font-size: 36px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        
+        /* Grid - using flexbox for better PDF compatibility */
+        .magazine-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        /* Card */
+        .magazine-card {
+            flex: 1 1 320px;
+            max-width: 380px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        
+        .magazine-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .card-header {
+            padding: 30px 25px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to left, var(--primary), var(--primary-light));
+        }
+        
+        .card-header::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(26, 95, 122, 0.05);
+            border-radius: 50%;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-icon.blue {
+            background: linear-gradient(135deg, #1a5f7a, #2c8da8);
+            box-shadow: 0 6px 15px rgba(26, 95, 122, 0.3);
+        }
+        
+        .card-icon.orange {
+            background: linear-gradient(135deg, #c84b31, #e07a5f);
+            box-shadow: 0 6px 15px rgba(200, 75, 49, 0.3);
+        }
+        
+        .card-icon.teal {
+            background: linear-gradient(135deg, #2a9d8f, #4ecdc4);
+            box-shadow: 0 6px 15px rgba(42, 157, 143, 0.3);
+        }
+        
+        .card-icon.purple {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            box-shadow: 0 6px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        .card-icon.gold {
+            background: linear-gradient(135deg, #f39c12, #f9d423);
+            box-shadow: 0 6px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-label {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-body {
+            padding: 0 25px 25px;
+        }
+        
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .link-btn.view {
+            background: linear-gradient(135deg, rgba(26, 95, 122, 0.08), rgba(26, 95, 122, 0.02));
+            color: var(--primary);
+            border-color: rgba(26, 95, 122, 0.15);
+        }
+        
+        .link-btn.view:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            transform: translateX(-5px);
+            border-color: var(--primary);
+        }
+        
+        .link-btn span {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .link-btn i {
+            font-size: 1.1rem;
+        }
+        
+        .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .link-btn:hover .arrow-icon {
+            transform: translateX(-5px);
+        }
+        
+        .url-text {
+            font-size: 0.75rem;
+            color: #888;
+            word-break: break-all;
+            margin-top: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px dashed #ddd;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        footer i {
+            color: var(--secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .magazine-card { flex: 1 1 100%; max-width: 100%; }
+            .card-header { padding: 25px 20px 15px; }
+            .card-body { padding: 0 20px 20px; }
+        }
+        
+        /* Print styles for PDF */
+        @media print {
+            body { background: white; }
+            .magazine-card { 
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .bg-shapes { display: none; }
+            .magazine-card:hover { transform: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <header>
+        <div class="logo-badge">
+            <i class="fas fa-book-open"></i>
+        </div>
+        <h1>مجلة مدرسة تايلوس الخاصة</h1>
+        <p class="subtitle">روابط المجلات الإلكترونية للقراءة والمشاهدة على Canva</p>
+        <div class="divider"></div>
+    </header>
+    
+    <div class="container">
+        <div class="magazine-grid">
+            
+            <!-- Card 1: مجلة تايلوس -->
+            <div class="magazine-card">
+                <div class="card-header">
+                    <div class="card-icon blue">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="card-title">مجلة تايلوس</div>
+                    <div class="card-label">المجلة الرئيسية للمدرسة</div>
+                </div>
+                <div class="card-body">
+                    <div class="link-list">
+                        <a href="https://www.canva.com/design/DAF0HfkWp0k/0q7XTcEz4JF7h4y1zVLWzw/view?utm_content=DAF0HfkWp0k&utm_campaign=designshare&utm_medium=link&utm_source=editor" class="link-btn view" target="_blank">
+                            <span><i class="fas fa-eye"></i> عرض المجلة</span>
+                            <i class="fas fa-arrow-left arrow-icon"></i>
+                        </a>
+                        <div class="url-text">https://www.canva.com/design/DAF0HfkWp0k/0q7XTcEz4JF7h4y1zVLWzw/view</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2: مجلة تايلوس الرقمية -->
+            <div class="magazine-card">
+                <div class="card-header">
+                    <div class="card-icon teal">
+                        <i class="fas fa-tablet-alt"></i>
+                    </div>
+                    <div class="card-title">مجلة تايلوس الرقمية</div>
+                    <div class="card-label">النسخة الرقمية التفاعلية</div>
+                </div>
+                <div class="card-body">
+                    <div class="link-list">
+                        <a href="https://www.canva.com/design/DAF0HfkWp0k/0q7XTcEz4JF7h4y1zVLWzw/view?utm_content=DAF0HfkWp0k&utm_campaign=designshare&utm_medium=link&utm_source=editor" class="link-btn view" target="_blank">
+                            <span><i class="fas fa-eye"></i> عرض المجلة الرقمية</span>
+                            <i class="fas fa-arrow-left arrow-icon"></i>
+                        </a>
+                        <div class="url-text">https://www.canva.com/design/DAF0HfkWp0k/0q7XTcEz4JF7h4y1zVLWzw/view</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3: مجلة تايلوس الالكترونية -->
+            <div class="magazine-card">
+                <div class="card-header">
+                    <div class="card-icon purple">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="card-title">مجلة تايلوس الالكترونية</div>
+                    <div class="card-label">النسخة الالكترونية للقراءة</div>
+                </div>
+                <div class="card-body">
+                    <div class="link-list">
+                        <a href="https://www.canva.com/design/DAF0HfkWp0k/0q7XTcEz4JF7h4y1zVLWzw/view?utm_content=DAF0HfkWp0k&utm_campaign=designshare&utm_medium=link&utm_source=editor" class="link-btn view" target="_blank">
+                            <span><i class="fas fa-eye"></i> عرض المجلة الالكترونية</span>
+                            <i class="fas fa-arrow-left arrow-icon"></i>
+                        </a>
+                        <div class="url-text">https://www.canva.com/design/DAF0HfkWp0k/0q7XTcEz4JF7h4y1zVLWzw/view</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4: مجلة تايلوس الخاصة -->
+            <div class="magazine-card">
+                <div class="card-header">
+                    <div class="card-icon orange">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="card-title">مجلة تايلوس الخاصة</div>
+                    <div class="card-label">إصدار خاص ومميز</div>
+                </div>
+                <div class="card-body">
+                    <div class="link-list">
+                        <a href="https://www.canva.com/design/DAF8jJo_8NY/f3SgiEX6snfFLPKv8yQXww/view?utm_content=DAF8jJo_8NY&utm_campaign=designshare&utm_medium=link&utm_source=editor" class="link-btn view" target="_blank">
+                            <span><i class="fas fa-eye"></i> عرض المجلة الخاصة</span>
+                            <i class="fas fa-arrow-left arrow-icon"></i>
+                        </a>
+                        <div class="url-text">https://www.canva.com/design/DAF8jJo_8NY/f3SgiEX6snfFLPKv8yQXww/view</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 5: المجلة الإلكترونية (مدرسة تايلوس الخاصة) -->
+            <div class="magazine-card">
+                <div class="card-header">
+                    <div class="card-icon gold">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="card-title">المجلة الإلكترونية</div>
+                    <div class="card-label">مدرسة تايلوس الخاصة</div>
+                </div>
+                <div class="card-body">
+                    <div class="link-list">
+                        <a href="https://www.canva.com/design/DAF8scPNNfU/8iuQmr98HTvfaYFUSZgl0w/view?utm_content=DAF8scPNNfU&utm_campaign=designshare&utm_medium=link&utm_source=editor" class="link-btn view" target="_blank">
+                            <span><i class="fas fa-eye"></i> عرض المجلة الإلكترونية</span>
+                            <i class="fas fa-arrow-left arrow-icon"></i>
+                        </a>
+                        <div class="url-text">https://www.canva.com/design/DAF8scPNNfU/8iuQmr98HTvfaYFUSZgl0w/view</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 6: رابط التصميم الإضافي -->
+            <div class="magazine-card">
+                <div class="card-header">
+                    <div class="card-icon blue">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="card-title">رابط التصميم</div>
+                    <div class="card-label">تصميم إضافي على Canva</div>
+                </div>
+                <div class="card-body">
+                    <div class="link-list">
+                        <a href="https://www.canva.com/design/DAFvbLwSpoU/EVOkZW6Vu7vF7-v0fFwzuA/view?utm_content=DAFvbLwSpoU&utm_campaign=designshare&utm_medium=link&utm_source=editor" class="link-btn view" target="_blank">
+                            <span><i class="fas fa-eye"></i> عرض التصميم</span>
+                            <i class="fas fa-arrow-left arrow-icon"></i>
+                        </a>
+                        <div class="url-text">https://www.canva.com/design/DAFvbLwSpoU/EVOkZW6Vu7vF7-v0fFwzuA/view</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <footer>
+        <p>صُنعت بكل <i class="fas fa-heart"></i> لمجلة مدرسة تايلوس الخاصة</p>
+    </footer>
+</body>
+</html>
